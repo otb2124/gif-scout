@@ -19,9 +19,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Create environment file
+        env:
+          GIPHY_API_KEY: ${{ secrets.GIPHY_API_KEY }}
         run: |
           mkdir -p src/environments
-          echo "export const environment = { giphyApiKey: 'ci-placeholder' };" > src/environments/env.ts
+          echo "export const environment = { giphyApiKey: '$GIPHY_API_KEY' };" > src/environments/env.ts
       - run: npm run build
 
   test:

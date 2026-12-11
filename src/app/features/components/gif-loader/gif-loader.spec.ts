@@ -1,23 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { GifLoader } from './gif-loader';
 
 describe('GifLoader', () => {
-  let component: GifLoader;
-  let fixture: ComponentFixture<GifLoader>;
+  it('announces loading', async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    const fixture = TestBed.createComponent(GifLoader);
+    await fixture.whenStable();
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [GifLoader]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(GifLoader);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain('Loading');
   });
 });

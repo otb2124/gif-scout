@@ -1,3 +1,14 @@
-<a [routerLink]="['/gif', gif().id]" class="block">
-  <img [src]="gif().previewUrl" [alt]="gif().title" loading="lazy" class="aspect-square w-full rounded-md object-cover" />
+<a
+  [routerLink]="['/gif', gif().id]"
+  class="group block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm outline-none transition
+         hover:-translate-y-1 hover:border-indigo-400 hover:shadow-lg
+         active:translate-y-0 active:scale-95
+         focus-visible:border-indigo-600 focus-visible:ring-4 focus-visible:ring-indigo-200"
+>
+  <img
+    [src]="gif().previewUrl"
+    [alt]="gif().title"
+    loading="lazy"
+    class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 group-active:brightness-90"
+  />
 </a>

@@ -1,1 +1,4 @@
-<p>searchbar works!</p>
+<form (submit)="onSubmit($event, input.value)">
+  <input #input type="search" placeholder="Search GIFs..." aria-label="Search GIFs" maxlength="50" />
+  <button type="submit">Search</button>
+</form>

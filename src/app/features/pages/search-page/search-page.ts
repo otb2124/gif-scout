@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Searchbar } from '../../components/searchbar/searchbar';
+import { SearchBar } from '../../components/searchbar/searchbar';
 
 @Component({
   selector: 'app-search-page',
-  imports: [Searchbar],
+  imports: [SearchBar],
   templateUrl: './search-page.html',
   styleUrl: './search-page.css',
 })

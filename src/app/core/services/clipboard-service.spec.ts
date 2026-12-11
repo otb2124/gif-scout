@@ -1,16 +1,14 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-
 import { ClipboardService } from './clipboard-service';
 
 describe('ClipboardService', () => {
-  let service: ClipboardService;
+  it('writes the text to the clipboard', async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    const write = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(ClipboardService);
-  });
+    await TestBed.inject(ClipboardService).copy('hello');
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+    expect(write).toHaveBeenCalledOnceWith('hello');
   });
 });

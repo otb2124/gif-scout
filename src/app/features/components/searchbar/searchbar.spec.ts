@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SearchBar } from './searchbar';
 
-import { Searchbar } from './searchbar';
 
 describe('Searchbar', () => {
-  let component: Searchbar;
-  let fixture: ComponentFixture<Searchbar>;
+  let component: SearchBar;
+  let fixture: ComponentFixture<SearchBar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Searchbar]
+      imports: [SearchBar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Searchbar);
+    fixture = TestBed.createComponent(SearchBar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

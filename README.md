@@ -1,59 +1,92 @@
-# GifScout
+# GIF Scout
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+[![CI/CD](https://github.com/otb2124/gif-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/otb2124/gif-scout/actions/workflows/ci.yml)
 
-## Development server
+A small practice app for searching GIFs through the [GIPHY API](https://developers.giphy.com), built with Angular 20 and server-side rendering.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Search GIFs by keyword (the query is kept in the URL)
+- View details: title, author, date added to GIPHY, dimensions and file size
+- Copy a GIF’s link or download the file
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+Angular 20 (standalone components, signals, zoneless), Angular SSR with Express, Tailwind CSS 4, Karma and Jasmine, Docker, GitHub Actions.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting started
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+You need Node.js `^20.19.0`, `^22.12.0` or `^24.0.0`, and a free [GIPHY API key](https://developers.giphy.com/dashboard/).
 
 ```bash
-ng generate --help
+git clone https://github.com/otb2124/gif-scout.git
+cd gif-scout
+npm ci
 ```
 
-## Building
+Create `src/environments/env.ts` (it is ignored by Git):
 
-To build the project run:
+```ts
+export const environment = { giphyApiKey: 'YOUR_API_KEY' };
+```
+
+Start the development server and open <http://localhost:4200>:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Scripts
 
-## Running unit tests
+| Command | Description |
+| --- | --- |
+| `npm start` | Run the development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run serve:ssr:gif-scout` | Serve the production build on port 4000 |
+| `npm test` | Run unit tests in watch mode (requires Chrome) |
+| `npm test -- --watch=false` | Run unit tests once |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+To serve the production build locally, set `NG_ALLOWED_HOSTS=localhost` so server rendering is allowed. In PowerShell:
+
+```powershell
+$env:NG_ALLOWED_HOSTS = "localhost"
+npm run serve:ssr:gif-scout
+```
+
+## Docker
+
+Create the environment file first, then run:
 
 ```bash
-ng test
+docker compose up --build
 ```
 
-## Running end-to-end tests
+Open <http://localhost:4000>. When deploying to a domain, add it to `NG_ALLOWED_HOSTS` in the `Dockerfile`.
 
-For end-to-end (e2e) testing, run:
+## Project structure
 
-```bash
-ng e2e
+```
+src/app/
+├── core/          # GIF model and services (API, clipboard, download)
+├── features/
+│   ├── components/  # search bar, grid, card, actions, loader
+│   └── pages/       # search page, GIF details page
+└── testing/       # test data
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## CI/CD
 
-## Additional Resources
+The [workflow](.github/workflows/ci.yml) runs on pushes to `master` and on pull requests: **build → test → deploy**. The deploy stage runs only on pushes and is currently a placeholder.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The build job reads the `GIPHY_API_KEY` repository secret.
+
+## A note on the API key
+
+The key is compiled into the browser bundle, so anyone using the app can see it. Don’t publish builds or Docker images containing a key you need to keep private. 
+Beta keys are limited to 100 requests per hour.
+
+## Author
+
+Orest Brukhal
+
+Powered by GIPHY.

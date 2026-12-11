@@ -1,0 +1,21 @@
+<button type="button" (click)="location.back()" class="mb-4 cursor-pointer underline">Back</button>
+
+@if (gif.isLoading()) {
+  <app-gif-loader />
+} @else if (gif.error()) {
+  <p role="alert">Could not load this GIF.</p>
+} @else if (gif.value(); as item) {
+  <h2 class="mb-3 text-2xl font-semibold">{{ item.title }}</h2>
+  <img [src]="item.url" [alt]="item.title" [width]="item.width" [height]="item.height" class="h-auto max-w-full rounded-md" />
+  <dl class="my-4 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
+    <dt>Author</dt>
+    <dd>{{ item.author }}</dd>
+    <dt>Added to GIPHY</dt>
+    <dd>{{ item.createdAt | date: 'mediumDate' }}</dd>
+    <dt>Dimensions</dt>
+    <dd>{{ item.width }} × {{ item.height }}</dd>
+    <dt>File size</dt>
+    <dd>{{ item.size / 1024 | number: '1.0-0' }} KB</dd>
+  </dl>
+  <app-gif-actions [gif]="item" />
+}

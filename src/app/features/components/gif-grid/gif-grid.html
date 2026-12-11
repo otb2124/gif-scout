@@ -1,0 +1,7 @@
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+  @for (gif of gifs(); track gif.id) {
+    <app-gif-card [gif]="gif" />
+  } @empty {
+    <p class="col-span-full">No GIFs found. Try another word.</p>
+  }
+</div>

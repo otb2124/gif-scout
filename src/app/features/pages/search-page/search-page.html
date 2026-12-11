@@ -1,2 +1,9 @@
-<p>search-page works!</p>
-<app-searchbar></app-searchbar>
+<app-searchbar [query]="q() ?? ''" (searched)="onSearch($event)" />
+
+@if (gifs.isLoading()) {
+  <p>Loading…</p>
+} @else if (gifs.error()) {
+  <p class="text-red-600" role="alert">Search failed. Check your API key.</p>
+} @else if (q()) {
+  <app-gif-grid [gifs]="gifs.value() ?? []" />
+}

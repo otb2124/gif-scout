@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-searchbar',
@@ -6,6 +6,7 @@ import { Component, output } from '@angular/core';
   styleUrl: './searchbar.css',
 })
 export class SearchBar {
+  readonly query = input('');
   readonly searched = output<string>();
 
   onSubmit(event: Event, value: string): void {

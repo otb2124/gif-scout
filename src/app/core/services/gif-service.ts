@@ -28,7 +28,6 @@ export class GifService {
 
   private toGif(gif: GiphyGif): Gif {
     const { original, fixed_width } = gif.images;
-
     return {
       id: gif.id,
       title: gif.title || 'Untitled',
